@@ -8,9 +8,20 @@ A standalone **28-Joker modpack** for [GBAlatro](https://github.com/GBALATRO/bal
 
 ## Installation
 
-Requires a GBAlatro build with the linker-section modding system (`mod-system`).
+### Option 1: Play immediately (easiest — no terminal required)
+1. Go to the **Releases** tab and download **`GBAlatro-Vanilla-Completed-<version>.gba`**.
+2. Open it directly in **mGBA**, **Delta**, **RetroArch**, or on real GBA hardware / flashcart — all 53 base Jokers + 28 Vanilla Completed Jokers (**81 total**) are already built in!
 
-### Option 1: Build from source (recommended)
+### Option 2: Prebuilt `.a` archive (for combining multiple mods)
+Requires a GBAlatro repo with the linker-section modding system (`mod-system`):
+1. Download **`libmod_vanilla_completed.a`** from the **Releases** tab.
+2. Place it at:
+   ```text
+   <your-balatro-gba-folder>/mods/vanilla_completed/lib/libmod_vanilla_completed.a
+   ```
+3. Run `make MODS=all` — the root `Makefile` auto-discovers and links it alongside any other mods in `mods/*/`.
+
+### Option 3: Build from source
 Clone this repo directly into GBAlatro's `mods/` folder and build with `MODS=all`:
 
 ```bash
@@ -23,14 +34,6 @@ Or with Docker:
 ```bash
 docker compose run --rm gbalatro make MODS=all
 ```
-
-### Option 2: Prebuilt `.a` archive (no `grit` or asset build needed)
-1. Download `libmod_vanilla_completed.a` from the **Releases** tab.
-2. Place it at:
-   ```text
-   <your-balatro-gba-folder>/mods/vanilla_completed/lib/libmod_vanilla_completed.a
-   ```
-3. Run `make MODS=all` — the root `Makefile` auto-discovers and links it straight into `build/balatro-gba.gba`.
 
 You can toggle the pack on/off and edit its settings anytime from the in-game **MODS** menu (Main Menu → **MODS** → press **`R`** for Config).
 

@@ -1,0 +1,128 @@
+name: Build & Release
+
+permissions:
+  contents: write
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      gbalatro_repo:
+        description: 'Base GBAlatro repository (owner/repo)'
+        type: string
+        default: 'perfectly-safe/balatro-gba-clanker-edition'
+      gbalatro_ref:
+        description: 'Base GBAlatro branch, tag, or commit'
+        type: string
+        default: 'mod-system'
+      release_tag:
+        description: 'Optional tag to create/update a GitHub Release (leave empty for artifacts only)'
+        type: string
+        default: ''
+
+env:
+  # Switch to GBALATRO/balatro-gba @ main once the mod-system PR is merged upstream
+  DEFAULT_GBALATRO_REPO: perfectly-safe/balatro-gba-clanker-edition
+  DEFAULT_GBALATRO_REF: mod-system
+
+jobs:
+  build-and-release:
+    name: Build Playable ROM & Mod Archive
+    runs-on: ubuntu-latest
+    steps:
+      - name: Determine base repo and version label
+        id: meta
+        run: |
+          BASE_REPO="${{ inputs.gbalatro_repo || env.DEFAULT_GBALATRO_REPO }}"
+          BASE_REF="${{ inputs.gbalatro_ref || env.DEFAULT_GBALATRO_REF }}"
+          if [[ "${{ github.ref_type }}" == "tag" ]]; then
+            TAG="${{ github.ref_name }}"
+            DO_RELEASE="true"
+          elif [[ -n "${{ inputs.release_tag }}" ]]; then
+            TAG="${{ inputs.release_tag }}"
+            DO_RELEASE="true"
+          else
+            TAG="dev-${GITHUB_SHA::7}"
+            DO_RELEASE="false"
+          fi
+          echo "base_repo=${BASE_REPO}" >> "$GITHUB_OUTPUT"
+          echo "base_ref=${BASE_REF}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "do_release=${DO_RELEASE}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout base GBAlatro (${{ steps.meta.outputs.base_repo }}@${{ steps.meta.outputs.base_ref }})
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.meta.outputs.base_repo }}
+          ref: ${{ steps.meta.outputs.base_ref }}
+          path: balatro-gba
+
+      - name: Checkout Vanilla Completed into mods/vanilla_completed
+        uses: actions/checkout@v4
+        with:
+          path: balatro-gba/mods/vanilla_completed
+
+      - name: Cache GBAlatro Docker image
+        uses: actions/cache@v4
+        with:
+          path: /tmp/docker-cache
+          key: gbalatro-docker-${{ hashFiles('balatro-gba/Dockerfile.gbalatro', 'balatro-gba/docker-compose.yml') }}
+
+      - name: Build or load Docker image
+        working-directory: balatro-gba
+        run: |
+          if [ -f /tmp/docker-cache/gbalatro.tar ]; then
+            docker load -i /tmp/docker-cache/gbalatro.tar
+          else
+            docker compose build gbalatro
+            mkdir -p /tmp/docker-cache
+            docker save gbalatro:dev -o /tmp/docker-cache/gbalatro.tar
+          fi
+
+      - name: Export host UID/GID for Docker Compose
+        run: |
+          echo "UID=$(id -u)" >> "$GITHUB_ENV"
+          echo "GID=$(id -g)" >> "$GITHUB_ENV"
+
+      - name: Build playable ROM & libmod_vanilla_completed.a
+        working-directory: balatro-gba
+        run: |
+          docker compose -f docker-compose.yml run --rm \
+            -e PATH=/opt/devkitpro/devkitARM/bin:/opt/devkitpro/tools/bin:$PATH \
+            gbalatro \
+            sh -c "make MODS=vanilla_completed -j\$(nproc)"
+
+      - name: Stage release artifacts
+        run: |
+          mkdir -p release-assets
+          cp balatro-gba/build/balatro-gba.gba "release-assets/GBAlatro-Vanilla-Completed-${{ steps.meta.outputs.tag }}.gba"
+          cp balatro-gba/mods/vanilla_completed/lib/libmod_vanilla_completed.a release-assets/libmod_vanilla_completed.a
+          ls -lh release-assets
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: GBAlatro-Vanilla-Completed-${{ steps.meta.outputs.tag }}
+          path: release-assets/*
+          retention-days: 14
+
+      - name: Publish GitHub Release
+        if: steps.meta.outputs.do_release == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: "Vanilla Completed ${{ steps.meta.outputs.tag }}"
+          generate_release_notes: true
+          body: |
+            ### Downloads
+            - **`GBAlatro-Vanilla-Completed-${{ steps.meta.outputs.tag }}.gba`** — Ready-to-play GBA ROM with all 53 vanilla Jokers + 28 Vanilla Completed Jokers (**81 total**). Just open in mGBA, Delta, RetroArch, or a GBA flashcart!
+            - **`libmod_vanilla_completed.a`** — Prebuilt static mod library for modders or players combining multiple mods. Drop into `mods/vanilla_completed/lib/libmod_vanilla_completed.a` inside GBAlatro and run `make MODS=all`.
+
+            Built against `${{ steps.meta.outputs.base_repo }}@${{ steps.meta.outputs.base_ref }}`.
+          files: |
+            release-assets/GBAlatro-Vanilla-Completed-${{ steps.meta.outputs.tag }}.gba
+            release-assets/libmod_vanilla_completed.a
