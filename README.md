@@ -80,3 +80,15 @@ All settings persist in GBA SRAM:
 - **Banana Odds** (`1 in 6` / `1 in 4` / `1 in 8` / `Never`): Adjusts Gros Michel's end-of-round extinction odds.
 - **Cavendish** (`Normal` / `Unlocked`): `Normal` unlocks Cavendish only after Gros Michel goes extinct; `Unlocked` opens Cavendish in the Shop from round 1.
 - **Madness Safe** (`OFF` / `ON`): Lets Madness still scale `+X0.5 Mult` on Small/Big Blinds without destroying other Jokers.
+
+---
+
+## Credits
+
+Special thanks to the talented artists whose Joker pixel art made this modpack possible:
+- [@GreenNinja2525](https://github.com/GreenNinja2525)
+- [@MathisMartin31](https://github.com/MathisMartin31)
+- [@bzxgcs](https://github.com/bzxgcs)
+- [@perfectly-safe](https://github.com/perfectly-safe) (mod implementation, pixel art & curation)
+
+And huge thanks to the [GBAlatro](https://github.com/GBALATRO/balatro-gba) contributors for the GBA engine, and to **LocalThunk** & **Playstack** for creating Balatro.
