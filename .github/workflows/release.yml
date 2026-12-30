@@ -14,7 +14,7 @@ on:
       gbalatro_repo:
         description: 'Base GBAlatro repository (owner/repo)'
         type: string
-        default: 'perfectly-safe/balatro-gba-clanker-edition'
+        default: 'perfectly-safe/balatro-gba'
       gbalatro_ref:
         description: 'Base GBAlatro branch, tag, or commit'
         type: string
@@ -26,7 +26,7 @@ on:
 
 env:
   # Switch to GBALATRO/balatro-gba @ main once the mod-system PR is merged upstream
-  DEFAULT_GBALATRO_REPO: perfectly-safe/balatro-gba-clanker-edition
+  DEFAULT_GBALATRO_REPO: perfectly-safe/balatro-gba
   DEFAULT_GBALATRO_REF: mod-system
 
 jobs:
