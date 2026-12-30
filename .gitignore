@@ -1,0 +1,5 @@
+build/
+lib/
+*.bak
+.DS_Store
+Thumbs.db
