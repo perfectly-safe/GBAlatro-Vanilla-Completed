@@ -119,7 +119,7 @@ jobs:
           generate_release_notes: true
           body: |
             ### Downloads
-            - **`GBAlatro-Vanilla-Completed-${{ steps.meta.outputs.tag }}.gba`** — Ready-to-play GBA ROM with all 53 vanilla Jokers + 37 Vanilla Completed Jokers (**90 total**). Just open in mGBA, Delta, RetroArch, or a GBA flashcart!
+            - **`GBAlatro-Vanilla-Completed-${{ steps.meta.outputs.tag }}.gba`** — Ready-to-play GBA ROM with all 53 vanilla Jokers + 41 Vanilla Completed Jokers (**94 total**). Just open in mGBA, Delta, RetroArch, or a GBA flashcart!
             - **`libmod_vanilla_completed.a`** — Prebuilt static mod library for modders or players combining multiple mods. Drop into `mods/vanilla_completed/lib/libmod_vanilla_completed.a` inside GBAlatro and run `make MODS=all`.
 
             Built against `${{ steps.meta.outputs.base_repo }}@${{ steps.meta.outputs.base_ref }}`.

@@ -2,13 +2,13 @@
 
 # GBAlatro: Vanilla Completed
 
-**A standalone 37-Joker modpack for [GBAlatro](https://github.com/GBALATRO/balatro-gba)**
+**A standalone 41-Joker modpack for [GBAlatro](https://github.com/GBALATRO/balatro-gba)**
 
 [![Latest Release](https://img.shields.io/github/v/release/perfectly-safe/GBAlatro-Vanilla-Completed?label=Download%20ROM&color=2ea44f&style=for-the-badge)](https://github.com/perfectly-safe/GBAlatro-Vanilla-Completed/releases/latest)
-[![Jokers](https://img.shields.io/badge/Jokers-53%20Base%20%2B%2037%20Mod%20%2890%20Total%29-e05d44?style=for-the-badge)](#included-jokers-37)
+[![Jokers](https://img.shields.io/badge/Jokers-53%20Base%20%2B%2041%20Mod%20%2894%20Total%29-e05d44?style=for-the-badge)](#included-jokers-41)
 [![Platform](https://img.shields.io/badge/Platform-Game%20Boy%20Advance-5865f2?style=for-the-badge)](#installation)
 
-*37 faithful vanilla Balatro Jokers with custom `32x32` GBA pixel art, SRAM-saved Mod Config, and zero edits to base game code.*
+*41 faithful vanilla Balatro Jokers with custom `32x32` GBA pixel art, SRAM-saved Mod Config, and zero edits to base game code.*
 
 </div>
 
@@ -47,7 +47,7 @@
 
 ### Option 1: Play immediately (no build tools needed)
 1. Open the [**Releases**](https://github.com/perfectly-safe/GBAlatro-Vanilla-Completed/releases/latest) page and download **`GBAlatro-Vanilla-Completed-<version>.gba`**.
-2. Load it in **mGBA**, **Delta**, **RetroArch**, or on real GBA hardware / flashcart. All **53 base Jokers + 37 Vanilla Completed Jokers (90 total)** are built right in.
+2. Load it in **mGBA**, **Delta**, **RetroArch**, or on real GBA hardware / flashcart. All **53 base Jokers + 41 Vanilla Completed Jokers (94 total)** are built right in.
 
 ### Option 2: Combine with other mods (prebuilt `.a` archive)
 Requires a GBAlatro repo with the linker-section modding system (`mod-system`):
@@ -76,7 +76,7 @@ Toggle the pack on/off or tweak settings anytime from the in-game **MODS** menu 
 
 ---
 
-## Included Jokers (37)
+## Included Jokers (41)
 
 | # | Joker | Rarity | Price | Effect |
 |---:|---|---|---:|---|
@@ -117,6 +117,10 @@ Toggle the pack on/off or tweak settings anytime from the in-game **MODS** menu 
 | 35 | **Castle** | Uncommon | $6 | Gains +3 Chips per discarded `<Suit>` card, suit changes every round |
 | 36 | **The Idol** | Uncommon | $6 | Each played `<Rank>` of `<Suit>` gives X2 Mult when scored, card changes every round |
 | 37 | **Chaos the Clown** | Common | $4 | 1 free Reroll per shop |
+| 38 | **Delayed Gratification** | Common | $4 | Earn $2 per discard if no discards are used by end of round |
+| 39 | **Gift Card** | Uncommon | $6 | Add $1 of sell value to every Joker at end of round |
+| 40 | **Ice Cream** | Common | $5 | +100 Chips, -5 Chips for every hand played |
+| 41 | **Troubadour** | Uncommon | $6 | +2 hand size, -1 hand each round |
 
 ---
 
