@@ -1,5 +1,6 @@
 build/
 lib/
+pending_art/
 *.bak
 .DS_Store
 Thumbs.db

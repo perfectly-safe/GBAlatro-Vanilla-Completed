@@ -2,13 +2,13 @@
 
 # GBAlatro: Vanilla Completed
 
-**A standalone 28-Joker modpack for [GBAlatro](https://github.com/GBALATRO/balatro-gba)**
+**A standalone 37-Joker modpack for [GBAlatro](https://github.com/GBALATRO/balatro-gba)**
 
 [![Latest Release](https://img.shields.io/github/v/release/perfectly-safe/GBAlatro-Vanilla-Completed?label=Download%20ROM&color=2ea44f&style=for-the-badge)](https://github.com/perfectly-safe/GBAlatro-Vanilla-Completed/releases/latest)
-[![Jokers](https://img.shields.io/badge/Jokers-53%20Base%20%2B%2028%20Mod%20%2881%20Total%29-e05d44?style=for-the-badge)](#included-jokers-28)
+[![Jokers](https://img.shields.io/badge/Jokers-53%20Base%20%2B%2037%20Mod%20%2890%20Total%29-e05d44?style=for-the-badge)](#included-jokers-37)
 [![Platform](https://img.shields.io/badge/Platform-Game%20Boy%20Advance-5865f2?style=for-the-badge)](#installation)
 
-*28 faithful vanilla Balatro Jokers with custom `32x32` GBA pixel art, SRAM-saved Mod Config, and zero edits to base game code.*
+*37 faithful vanilla Balatro Jokers with custom `32x32` GBA pixel art, SRAM-saved Mod Config, and zero edits to base game code.*
 
 </div>
 
@@ -47,7 +47,7 @@
 
 ### Option 1: Play immediately (no build tools needed)
 1. Open the [**Releases**](https://github.com/perfectly-safe/GBAlatro-Vanilla-Completed/releases/latest) page and download **`GBAlatro-Vanilla-Completed-<version>.gba`**.
-2. Load it in **mGBA**, **Delta**, **RetroArch**, or on real GBA hardware / flashcart. All **53 base Jokers + 28 Vanilla Completed Jokers (81 total)** are built right in.
+2. Load it in **mGBA**, **Delta**, **RetroArch**, or on real GBA hardware / flashcart. All **53 base Jokers + 37 Vanilla Completed Jokers (90 total)** are built right in.
 
 ### Option 2: Combine with other mods (prebuilt `.a` archive)
 Requires a GBAlatro repo with the linker-section modding system (`mod-system`):
@@ -76,7 +76,7 @@ Toggle the pack on/off or tweak settings anytime from the in-game **MODS** menu 
 
 ---
 
-## Included Jokers (28)
+## Included Jokers (37)
 
 | # | Joker | Rarity | Price | Effect |
 |---:|---|---|---:|---|
@@ -108,6 +108,15 @@ Toggle the pack on/off or tweak settings anytime from the in-game **MODS** menu 
 | 26 | **Merry Andy** | Uncommon | $7 | +3 discards each round, -1 hand size |
 | 27 | **Cloud 9** | Uncommon | $7 | Earn $1 for each 9 in your full deck at end of round |
 | 28 | **Mr. Bones** | Uncommon | $5 | Prevents Death if chips scored are at least 25% of required chips (self destructs) |
+| 29 | **Arrowhead** | Uncommon | $7 | Played cards with Spade suit give +50 Chips when scored |
+| 30 | **Bloodstone** | Uncommon | $7 | 1 in 2 chance for played cards with Heart suit to give X1.5 Mult when scored |
+| 31 | **Onyx Agate** | Uncommon | $7 | Played cards with Club suit give +7 Mult when scored |
+| 32 | **Rough Gem** | Uncommon | $7 | Played cards with Diamond suit earn $1 when scored |
+| 33 | **Turtle Bean** | Uncommon | $6 | +5 hand size, reduces by 1 every round |
+| 34 | **Riff-raff** | Common | $6 | When Blind is selected, create 2 Common Jokers (Must have room) |
+| 35 | **Castle** | Uncommon | $6 | Gains +3 Chips per discarded `<Suit>` card, suit changes every round |
+| 36 | **The Idol** | Uncommon | $6 | Each played `<Rank>` of `<Suit>` gives X2 Mult when scored, card changes every round |
+| 37 | **Chaos the Clown** | Common | $4 | 1 free Reroll per shop |
 
 ---
 
