@@ -135,6 +135,7 @@ Special thanks to the talented artists whose Joker pixel art made this modpack p
 - [@GreenNinja2525](https://github.com/GreenNinja2525)
 - [@MathisMartin31](https://github.com/MathisMartin31)
 - [@bzxgcs](https://github.com/bzxgcs)
+- [@NoWhammies10](https://github.com/NoWhammies10)
 - [@perfectly-safe](https://github.com/perfectly-safe) (mod implementation, pixel art & curation)
 
 And huge thanks to the [GBAlatro](https://github.com/GBALATRO/balatro-gba) contributors for the GBA engine, and to **LocalThunk** & **Playstack** for creating Balatro.
