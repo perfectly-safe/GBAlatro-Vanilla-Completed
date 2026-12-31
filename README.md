@@ -1,6 +1,43 @@
-# GBAlatro — Vanilla Completed
+<div align="center">
 
-A standalone **28-Joker modpack** for [GBAlatro](https://github.com/GBALATRO/balatro-gba) using the linker-section modding system (`mods/*/`). Adds 28 faithful vanilla Balatro Jokers (all with custom GBA pixel art, standalone `32×32` 4bpp sprites, and in-game Mod Config options) without touching a single line of base game code.
+# GBAlatro: Vanilla Completed
+
+**A standalone 28-Joker modpack for [GBAlatro](https://github.com/GBALATRO/balatro-gba)**
+
+[![Latest Release](https://img.shields.io/github/v/release/perfectly-safe/GBAlatro-Vanilla-Completed?label=Download%20ROM&color=2ea44f&style=for-the-badge)](https://github.com/perfectly-safe/GBAlatro-Vanilla-Completed/releases/latest)
+[![Jokers](https://img.shields.io/badge/Jokers-53%20Base%20%2B%2028%20Mod%20%2881%20Total%29-e05d44?style=for-the-badge)](#included-jokers-28)
+[![Platform](https://img.shields.io/badge/Platform-Game%20Boy%20Advance-5865f2?style=for-the-badge)](#installation)
+
+*28 faithful vanilla Balatro Jokers with custom `32x32` GBA pixel art, SRAM-saved Mod Config, and zero edits to base game code.*
+
+</div>
+
+---
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/gameplay_baron_mime.png" width="360" alt="Baron and Mime triggering X1.5 Mult in Boss Blind" /><br />
+      <sub><b>Boss Blind Scoring</b>: Baron + Mime triggering <code>X1.5</code> Mult alongside Burglar, Supernova &amp; Obelisk</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/shop_jokers.png" width="360" alt="Shop showing 7 custom-art Vanilla Completed Jokers" /><br />
+      <sub><b>Custom GBA Pixel Art</b>: Golden Joker, Gros Michel, Baron, Mime, Obelisk, Smeared Joker &amp; Showman</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/joker_inspect_dagger.png" width="360" alt="Ceremonial Dagger tooltip and Credit Card negative balance" /><br />
+      <sub><b>Faithful Mechanics</b>: Ceremonial Dagger scaling &amp; Credit Card debt (<code>-$6</code>)</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/mod_config.png" width="360" alt="In-game Mod Config menu" /><br />
+      <sub><b>In-Game Mod Config</b>: Press <code>R</code> in the Mods Menu (saved to GBA SRAM)</sub>
+    </td>
+  </tr>
+</table>
 
 > **Disclaimer:** Fan-made non-profit mod for GBAlatro. All Balatro game concepts belong to LocalThunk / Playstack.
 
@@ -8,21 +45,21 @@ A standalone **28-Joker modpack** for [GBAlatro](https://github.com/GBALATRO/bal
 
 ## Installation
 
-### Option 1: Play immediately (easiest — no terminal required)
-1. Go to the **Releases** tab and download **`GBAlatro-Vanilla-Completed-<version>.gba`**.
-2. Open it directly in **mGBA**, **Delta**, **RetroArch**, or on real GBA hardware / flashcart — all 53 base Jokers + 28 Vanilla Completed Jokers (**81 total**) are already built in!
+### Option 1: Play immediately (no build tools needed)
+1. Open the [**Releases**](https://github.com/perfectly-safe/GBAlatro-Vanilla-Completed/releases/latest) page and download **`GBAlatro-Vanilla-Completed-<version>.gba`**.
+2. Load it in **mGBA**, **Delta**, **RetroArch**, or on real GBA hardware / flashcart. All **53 base Jokers + 28 Vanilla Completed Jokers (81 total)** are built right in.
 
-### Option 2: Prebuilt `.a` archive (for combining multiple mods)
+### Option 2: Combine with other mods (prebuilt `.a` archive)
 Requires a GBAlatro repo with the linker-section modding system (`mod-system`):
-1. Download **`libmod_vanilla_completed.a`** from the **Releases** tab.
-2. Place it at:
+1. Download **`libmod_vanilla_completed.a`** from [**Releases**](https://github.com/perfectly-safe/GBAlatro-Vanilla-Completed/releases/latest).
+2. Drop it into:
    ```text
    <your-balatro-gba-folder>/mods/vanilla_completed/lib/libmod_vanilla_completed.a
    ```
-3. Run `make MODS=all` — the root `Makefile` auto-discovers and links it alongside any other mods in `mods/*/`.
+3. Run `make MODS=all`. The root `Makefile` auto-discovers and links it alongside any other mods in `mods/*/`.
 
 ### Option 3: Build from source
-Clone this repo directly into GBAlatro's `mods/` folder and build with `MODS=all`:
+Clone this repo into GBAlatro's `mods/` folder and build with `MODS=all`:
 
 ```bash
 cd <your-balatro-gba-folder>
@@ -35,7 +72,7 @@ Or with Docker:
 docker compose run --rm gbalatro make MODS=all
 ```
 
-You can toggle the pack on/off and edit its settings anytime from the in-game **MODS** menu (Main Menu → **MODS** → press **`R`** for Config).
+Toggle the pack on/off or tweak settings anytime from the in-game **MODS** menu (Main Menu -> **MODS** -> press **`R`** for Config).
 
 ---
 
@@ -65,9 +102,9 @@ You can toggle the pack on/off and edit its settings anytime from the in-game **
 | 20 | **Showman** | Uncommon | $5 | Joker cards may appear multiple times in the Shop |
 | 21 | **Obelisk** | Rare | $8 | Gains +X0.2 Mult per consecutive hand played without playing your most played poker hand |
 | 22 | **Credit Card** | Common | $1 | Go up to -$20 in debt |
-| 23 | **Ceremonial Dagger** | Uncommon | $6 | When Blind is selected, destroy Joker to the right and permanently add 2× its sell value to Mult |
+| 23 | **Ceremonial Dagger** | Uncommon | $6 | When Blind is selected, destroy Joker to the right and permanently add 2x its sell value to Mult |
 | 24 | **Faceless Joker** | Common | $4 | Earn $5 if 3 or more face cards are discarded at the same time |
-| 25 | **Oops! All 6s** | Uncommon | $4 | Doubles all listed probabilities (e.g., 1 in 2 → 2 in 2, 1 in 6 → 2 in 6) |
+| 25 | **Oops! All 6s** | Uncommon | $4 | Doubles all listed probabilities (e.g., 1 in 2 -> 2 in 2, 1 in 6 -> 2 in 6) |
 | 26 | **Merry Andy** | Uncommon | $7 | +3 discards each round, -1 hand size |
 | 27 | **Cloud 9** | Uncommon | $7 | Earn $1 for each 9 in your full deck at end of round |
 | 28 | **Mr. Bones** | Uncommon | $5 | Prevents Death if chips scored are at least 25% of required chips (self destructs) |
